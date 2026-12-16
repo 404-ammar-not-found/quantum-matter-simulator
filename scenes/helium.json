@@ -1,0 +1,13 @@
+{
+  "system": "helium_conditional",
+  "shot": "conditional-electron",
+  "intervals": 1024,
+  "width": 1920,
+  "height": 1080,
+  "frames": 240,
+  "fps": 30,
+  "dots": 100000000,
+  "start_width_bohr": 11,
+  "end_width_bohr": 8,
+  "turn_degrees": 180
+}

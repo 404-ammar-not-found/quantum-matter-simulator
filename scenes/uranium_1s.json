@@ -1,0 +1,12 @@
+{
+  "system": "uranium_1s_comparison",
+  "shot": "1s-relativistic-contraction",
+  "intervals": 65536,
+  "width": 1920,
+  "height": 1080,
+  "frames": 180,
+  "fps": 30,
+  "dots": 100000000,
+  "start_width_bohr": 14,
+  "end_width_bohr": 7
+}

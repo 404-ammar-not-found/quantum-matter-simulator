@@ -1,0 +1,13 @@
+{
+  "system": "hydrogen_3d_dirac",
+  "shot": "3d-polar-view",
+  "intervals": 32768,
+  "width": 1920,
+  "height": 1080,
+  "frames": 240,
+  "fps": 30,
+  "dots": 100000000,
+  "start_width_bohr": 72,
+  "end_width_bohr": 62,
+  "turn_degrees": 90
+}

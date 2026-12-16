@@ -1,0 +1,13 @@
+{
+  "system": "tritium_jump",
+  "shot": "electron-after-decay-large-dots",
+  "intervals": 4096,
+  "width": 1920,
+  "height": 1080,
+  "frames": 240,
+  "fps": 30,
+  "dots": 12000,
+  "start_width_bohr": 16,
+  "end_width_bohr": 16,
+  "dot_style": "large"
+}

@@ -1,0 +1,14 @@
+{
+  "system": "hydrogen_4f_dirac",
+  "shot": "4f-equatorial-ring-large-dots",
+  "intervals": 32768,
+  "width": 1920,
+  "height": 1080,
+  "frames": 240,
+  "fps": 30,
+  "dots": 12000,
+  "start_width_bohr": 112,
+  "end_width_bohr": 100,
+  "turn_degrees": 90,
+  "dot_style": "large"
+}

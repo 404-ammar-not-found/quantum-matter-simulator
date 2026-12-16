@@ -30,3 +30,31 @@
 *.exe
 *.out
 *.app
+
+# Local builds, solver results and video exports
+/build/
+/cache/
+/datasets/raw/
+/output/**
+!/output/**/
+!/output/**/*.md
+# Local toolchains, training checkpoints and diagnostics
+/build-*/
+/cmake-build-*/
+/CMakeUserPresets.json
+/.venv/
+__pycache__/
+*.py[cod]
+*.safetensors
+*.log
+*.dSYM/
+*.mp4
+*.mov
+
+# Machine-specific files and local configuration
+.DS_Store
+.env
+.env.*
+!.env.example
+*.xcuserstate
+xcuserdata/

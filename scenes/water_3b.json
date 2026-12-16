@@ -1,0 +1,9 @@
+{
+  "system": "water_validation",
+  "order": 3,
+  "shot": "trimer-energy-comparison",
+  "width": 1920,
+  "height": 1080,
+  "frames": 360,
+  "fps": 30
+}

@@ -1,0 +1,30 @@
+{
+  "mass_1.mas26": {
+    "url": "https://amdc.impcas.ac.cn/masstables/Ame2026/mass_1.mas26",
+    "sha256": "475e2b8e092ccb12855a2e0f56e51bbc72af797aaa385f173ad5afb4ec0ebe45"
+  },
+  "nubase_1.mas26": {
+    "url": "https://amdc.impcas.ac.cn/masstables/Ame2026/nubase_1.mas26",
+    "sha256": "ba2a259fac030247542495f1c76b5c69f78e998e9a8ada517d66afb5f6a0ece5"
+  },
+  "jp4018579_si_001.zip": {
+    "url": "https://ndownloader.figshare.com/files/4026106",
+    "sha256": "0dbc1bdd6bc2eb6a2fe3542ae759fe62aaf06b0be9da4f49dc01192469b271af"
+  },
+  "water-LICENSE": {
+    "url": "https://raw.githubusercontent.com/paesanilab/Data_Repository/8da5387394b372a4f46bb4de67c7a6068f4483f8/LICENSE",
+    "sha256": "f5b745ef98087f531e719ee8ca6a96809444573ecc7173c6fa68eaad39b3cc3f"
+  },
+  "water-README": {
+    "url": "https://raw.githubusercontent.com/paesanilab/Data_Repository/8da5387394b372a4f46bb4de67c7a6068f4483f8/MB-pol_PIFS/README",
+    "sha256": "7c25d14bad05f3f96e7ffdd57b4c4d7b8863fb818a2222f1e635d129ec142e6d"
+  },
+  "2b_data.xyz": {
+    "url": "https://raw.githubusercontent.com/paesanilab/Data_Repository/8da5387394b372a4f46bb4de67c7a6068f4483f8/MB-pol_PIFS/training_sets/filtered/2b/2b_data.xyz",
+    "sha256": "59ec278fa751275c25bb3f3df490fa858c216e2343b1fae6135251ad46b1e85c"
+  },
+  "3b_data.xyz": {
+    "url": "https://raw.githubusercontent.com/paesanilab/Data_Repository/8da5387394b372a4f46bb4de67c7a6068f4483f8/MB-pol_PIFS/training_sets/original/3b/3b_data.xyz",
+    "sha256": "5a9facd9ce7c9062735f2577e7e35677f2ac5c9a7c8c9b4ab91efb30bcaf683f"
+  }
+}

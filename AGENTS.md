@@ -1,0 +1,11 @@
+- C++20. Solvers must not include rendering code.
+- Atomic units inside solvers. State units in comments.
+- Double or higher precision on the CPU. Float only on the GPU.
+- Never weaken a test or tolerance without asking.
+- Never hard-code an expected answer in a solver.
+- Never swap in a cheaper method. If the best one is too slow, stop and report timings.
+- Every result file stores its method, settings, error estimate and code version.
+- Cite a reference for every physics formula.
+- Every movie gets a short same-stem Markdown note beside it explaining what is shown, the model, and what to watch for.
+- All simulation movies: particles only on black. No glow, bloom, volume fill, blur or overlays. Keep the requested dense and large-dot views distinct.
+- Keep one video per distinct shot in output/<system>/<shot>.mp4. Name shots by subject and view, not resolution or version. Update the same shot in place; keep benchmarks out of output/ and export stills only on request.

@@ -1,0 +1,13 @@
+{
+  "system": "hydrogen_1s",
+  "shot": "1s-push-in-large-dots",
+  "intervals": 16384,
+  "width": 1920,
+  "height": 1080,
+  "frames": 150,
+  "fps": 30,
+  "dots": 12000,
+  "start_width_bohr": 20,
+  "end_width_bohr": 11,
+  "dot_style": "large"
+}

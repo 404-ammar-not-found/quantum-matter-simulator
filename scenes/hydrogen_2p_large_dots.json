@@ -1,0 +1,14 @@
+{
+  "system": "hydrogen_2p",
+  "shot": "2p-side-to-end-large-dots",
+  "intervals": 16384,
+  "width": 1920,
+  "height": 1080,
+  "frames": 240,
+  "fps": 30,
+  "dots": 12000,
+  "start_width_bohr": 42,
+  "end_width_bohr": 34,
+  "turn_degrees": 90,
+  "dot_style": "large"
+}
