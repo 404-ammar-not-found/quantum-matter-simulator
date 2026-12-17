@@ -6,7 +6,7 @@ How much does the spatial distribution of an electron change when the model acco
 
 The project uses atomic systems with known analytical solutions to test numerical predictions for more complex systems. Its time-dependent calculations follow the electronic response to tritium decay and the excitation of hydrogen by a resonant pulse. Separate studies examine how accurately a fitted potential reproduces three-body interactions in argon and how well neural networks predict interaction energies in water clusters.
 
-[Download the 20 films and viewing notes](https://github.com/404-ammar-not-found/quantum-matter-simulator/releases/tag/v0.1.0) · [Recreate the 18 electron movies and 2 water comparisons](docs/renders.md) · [Project plan and references](plan.md) · [Data sources and licences](datasets/README.md)
+[Download the 21 films and viewing notes](https://github.com/404-ammar-not-found/quantum-matter-simulator/releases/tag/v0.2.0) · [Recreate the 19 electron movies and 2 water comparisons](docs/renders.md) · [Project plan and references](plan.md) · [Data sources and licences](datasets/README.md)
 
 ## Relativistic contraction and the hydrogen spectrum
 
@@ -22,7 +22,7 @@ Relativistic contraction accompanies an increase of 16.938 keV in the binding en
 
 For hydrogen, the analytical Dirac spectrum of a point proton provides a separate test. The radial solver uses quintic B-splines with [dual kinetic balance](https://doi.org/10.1103/PhysRevLett.93.130405). Across all 49 allowed pairs of principal and Dirac angular quantum numbers through *n* = 7, relative binding energy errors were below 10⁻⁷ on a 128-cell grid and below 10⁻¹⁰ on a 256-cell grid. The calculated 2p fine-structure interval was 10.9496482 GHz. The hydrogen error bound does not extend to high nuclear charge.
 
-The [2s section](output/hydrogen/2s-radial-slice.md) and [7i angular distribution](output/hydrogen/7i-latitude-bands.md) illustrate two distinct features of the wavefunction. A one-bohr section through the 2s state reveals a radial minimum near two bohr that projection through the whole atom tends to obscure. In the 7i state, the bands of high probability arise from the angular dependence of the spinor.
+The [2s section](output/hydrogen/2s-radial-slice.md) and [7i angular distribution](output/hydrogen/7i-latitude-bands.md) illustrate two distinct features of the wavefunction. Cutting open the 2s state reveals a radial minimum near two bohr that the outer shell would otherwise hide. In the 7i state, the bands of high probability arise from the angular dependence of the spinor.
 
 ## Electron correlation in helium and molecular hydrogen
 
@@ -79,11 +79,11 @@ For an initially pure uranium-238 sample, the Bateman equations give a lead-206 
 
 ## Interpreting the electron films
 
-Each dot samples a possible position of one electron. The dense views use 100 million samples per cloud. The large-dot views use 12,000 solid discs of radius four pixels, except for the 2s section, which starts with 40,000 samples before clipping. Colour represents projected sample density on a logarithmic scale. Empty pixels are black before H.264 compression. The renderer adds no glow, continuous volume, motion blur or overlays. Smooth projections provide a numerical check only.
+Each dot samples a possible position of one electron. The dense views use 100 million single-pixel samples per cloud. The large-dot views use 120,000 samples per cloud, or 600,000 for the 2s state, drawn as shaded spheres of radius four pixels. In both, dots are opaque and colour represents the local probability density on a logarithmic scale, from violet through red and yellow to white. A 180° wedge is removed from the upper half of each atom to expose the interior. Helium instead loses the half nearest the camera, because a cut on one side could be mistaken for its small electron displacement. The dense views thin out samples below a tenth of the white point, where colour rather than dot count conveys the density. Empty pixels are black before H.264 compression. The renderer adds no glow, continuous volume, motion blur or overlays. Smooth projections provide a numerical check only.
 
-In the stationary states the sample positions remain fixed as the camera moves. For example, the [2p lobes](output/hydrogen/2p-side-to-end.md) overlap after a 90° turn. In the tritium film the camera stays fixed and each dot retains its rank in the evolving radial probability distribution. The resulting paths have no interpretation as measured electron trajectories.
+In the stationary states the sample positions remain fixed as the camera moves. For example, the [2p lobes](output/hydrogen/2p-side-to-end.md) line up after a 90° turn. In the tritium film the camera stays fixed and each dot retains its rank in the evolving radial probability distribution. The resulting paths have no interpretation as measured electron trajectories.
 
-The [film renderer](plan.md) uses analytical Schrödinger densities for hydrogen 1s and 2p (*m* = 0), and numerical Dirac spinors for 2s, 3d, 4f and 7i. The latter calculations store both radial components P and Q and their combined density on a uniform grid. The sample at the origin has zero radial sampling weight. Its stored value is a placeholder. The 2s scene uses `slice_thickness_bohr` to select the central section.
+The [film renderer](plan.md) uses analytical Schrödinger densities for hydrogen 1s and 2p (*m* = 0), and numerical Dirac spinors for 2s, 3d, 4f and 7i. The latter calculations store both radial components P and Q and their combined density on a uniform grid. The sample at the origin has zero radial sampling weight. Its stored value is a placeholder. Scenes use `cut_degrees` to set the width of the cutaway.
 
 ## Reproducibility
 

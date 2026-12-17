@@ -1,12 +1,10 @@
 # Hydrogen 3d₃/₂ — looking down the axis (large dots)
 
-At the start, look for two concentrations of dots on opposite sides of the nucleus. As the camera turns, one comes into view in front of the other. The centre of the picture fills in because you are looking through both regions at once.
+At the start, look for the bright patch above the nucleus, exposed by the cut. A matching one is hidden inside the uncut lower half. As the camera turns to look down the axis, the floor of the cut comes into view and shows the density around the equator.
 
 In this 3d state (mⱼ = 1/2), the electron is more likely to be found towards the poles than around the equator. The familiar four-leaf clover in orbital diagrams represents a different choice of angular state.
 
 ## Reading the calculation
-
-The calculation samples 12,000 possible positions of one electron. The distribution stays fixed as the camera moves. Colour shows how many dots overlap in the image. A logarithmic scale makes sparse regions visible alongside the dense centre.
 
 **Scale:** 72 → 62 bohr across (1 bohr ≈ 0.0529 nm).
 

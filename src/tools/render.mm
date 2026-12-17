@@ -15,8 +15,11 @@ static void encode(NSURL* url,bool mp4,unsigned w,unsigned h,unsigned frames,uns
     NSError* error = nil;
     auto writer = [[AVAssetWriter alloc] initWithURL:url fileType:(mp4 ? AVFileTypeMPEG4 : AVFileTypeQuickTimeMovie) error:&error];
     if (!writer) throw std::runtime_error(error.localizedDescription.UTF8String);
-    auto input = [AVAssetWriterInput assetWriterInputWithMediaType:AVMediaTypeVideo outputSettings:@{
-        AVVideoCodecKey:(mp4 ? AVVideoCodecTypeH264 : AVVideoCodecTypeAppleProRes4444), AVVideoWidthKey:@(w), AVVideoHeightKey:@(h)}];
+    NSMutableDictionary* settings = [@{AVVideoCodecKey:(mp4 ? AVVideoCodecTypeH264 : AVVideoCodecTypeAppleProRes4444),
+        AVVideoWidthKey:@(w), AVVideoHeightKey:@(h)} mutableCopy];
+    // Single-pixel grain turns blocky at the default rate. 40 Mbit/s for 1080p30.
+    if (mp4) settings[AVVideoCompressionPropertiesKey] = @{AVVideoAverageBitRateKey:@(0.64*w*h*fps)};
+    auto input = [AVAssetWriterInput assetWriterInputWithMediaType:AVMediaTypeVideo outputSettings:settings];
     auto adaptor = [AVAssetWriterInputPixelBufferAdaptor assetWriterInputPixelBufferAdaptorWithAssetWriterInput:input
         sourcePixelBufferAttributes:@{(id)kCVPixelBufferPixelFormatTypeKey:@(kCVPixelFormatType_32BGRA),
         (id)kCVPixelBufferWidthKey:@(w), (id)kCVPixelBufferHeightKey:@(h)}];
@@ -78,9 +81,12 @@ static void movie(const Scene& scene, NSURL* url, bool mp4) {
     unsigned dots = number(d,@"dots",200000000);
     double turn = d[@"turn_degrees"] ? number(d,@"turn_degrees",360)*std::numbers::pi/180 : 0;
     double depth = d[@"slice_thickness_bohr"] ? number(d,@"slice_thickness_bohr",64)*0.5 : 0;
+    auto radians = [&](NSString* key,unsigned max) { return d[key] ? number(d,key,max)*std::numbers::pi/180 : 0.0; };
+    double tilt=radians(@"tilt_degrees",90), orbit=radians(@"orbit_degrees",3600);
+    Peel peel{0,radians(@"cut_degrees",360),0,true};
     bool large = [@"large" isEqual:d[@"dot_style"]];
-    if (d[@"dot_style"] && (!large || !dots || dots>40000))
-        throw std::runtime_error("Use dot_style large with 1 to 40000 dots");
+    if (d[@"dot_style"] && (!large || !dots || dots>1000000))
+        throw std::runtime_error("Use dot_style large with 1 to 1000000 dots");
     std::vector<double> angular;
     if (scene.angularMode>=2) {
         NSArray* cdf=result[@"polar_cdf"];
@@ -106,23 +112,35 @@ static void movie(const Scene& scene, NSURL* url, bool mp4) {
         density.clear();
         for (NSNumber* v in other) density.push_back(v.doubleValue);
         right=std::make_unique<Cloud>(density,16,panel,h,dots,0,large);
+        right->setWhitePoint(cloud.whitePoint()); // One colour scale for both panels.
     }
+    auto radiiAt=[&](unsigned i) {
+        NSArray* row=rows[i];
+        if (row.count!=scene.intervals+1) throw std::runtime_error("Invalid quantile row");
+        std::vector<float> radii;
+        radii.reserve(row.count);
+        for (NSNumber* r in row) radii.push_back(r.floatValue);
+        return radii;
+    };
+    if (scene.tritium) {
+        // Scale colour once, from the opening frame, so contraction reads as brightening.
+        auto rho=quantileDensity(radiiAt(0));
+        auto nth=rho.begin()+size_t(0.98*(rho.size()-1));
+        std::nth_element(rho.begin(),nth,rho.end());
+        cloud.setWhitePoint(*nth);
+    }
+    // Helium's small vertical shift must not be confused with a one-sided cut.
+    bool cutaway=scene.helium;
     encode(url,mp4,w,h,frames,fps,[&](unsigned i) {
         auto progress = [frames](double frame) {
             double t = std::clamp(frame/std::max(1u,frames-1),0.0,1.0);
             return t*t*(3-2*t);
         };
         double t = progress(i);
-        if (scene.tritium) {
-            NSArray* row=rows[i];
-            if (row.count!=scene.intervals+1) throw std::runtime_error("Invalid quantile row");
-            std::vector<float> radii;
-            radii.reserve(row.count);
-            for (NSNumber* r in row) radii.push_back(r.floatValue);
-            cloud.setRadii(radii);
-        }
-        cloud.draw(std::lerp(start,end,t),0,turn*t,depth);
-        if (right) right->draw(std::lerp(start,end,t),0,turn*t,depth);
+        if (scene.tritium) cloud.setRadii(radiiAt(i));
+        peel.yaw=orbit*i/frames; // Constant speed; a full turn loops without a repeated frame.
+        cloud.draw(std::lerp(start,end,t),0,tilt+turn*t,depth,cutaway,peel);
+        if (right) right->draw(std::lerp(start,end,t),0,tilt+turn*t,depth,cutaway,peel);
     },[&](unsigned char* base,size_t stride) {
         auto src = static_cast<const unsigned char*>(cloud.bgra());
         size_t rowBytes = w*4;

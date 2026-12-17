@@ -50,6 +50,42 @@ bool checkDots() {
         && std::equal(first.begin(),first.end(),cloud.weights());
 }
 
+// By isotropy a cut through the nucleus keeps half of 1s, whatever its tilt. The cut
+// face shows the dense core (near white); without it, outer violet dots cover the core.
+bool checkCutaway() {
+    constexpr unsigned w=512, n=200000;
+    Cloud cloud(hydrogen::density(16384),hydrogen::radius,w,w,n,0,true);
+    double kept[2], green[2];
+    for (bool cut : {false,true}) {
+        cloud.draw(40,0,0,0,cut);
+        double mass=0, sum=0;
+        for (unsigned i=0;i<w*w;++i) {
+            mass+=cloud.weights()[i]/(1048576.0*n);
+            auto pixel=static_cast<const unsigned char*>(cloud.bgra())+4*i;
+            if (bool(pixel[0] || pixel[1] || pixel[2]) != bool(cloud.weights()[i])) return false;
+            if (std::abs(int(i%w)-int(w/2))<4 && std::abs(int(i/w)-int(w/2))<4) sum+=pixel[1]/49.0;
+        }
+        kept[cut]=mass; green[cut]=sum;
+    }
+    std::cout << "Cutaway keeps " << kept[1] << " of " << kept[0] << ", core green " << green[0] << " -> " << green[1] << '\n';
+    // Uniform quantile ranks of a uniform unit ball, r=(i/n)^(1/3): density 3/(4 pi).
+    std::vector<float> radii;
+    for (int i=0;i<=1000;++i) radii.push_back(std::cbrt(i/1000.0));
+    for (float rho : quantileDensity(radii))
+        if (std::abs(rho*4*std::numbers::pi/3-1)>1e-3) return false;
+    // Atom-fixed peel, 1s: a 180 degree upper wedge removes a quarter at any camera angle.
+    // Within r=a the probability is 1-exp(-2a)(1+2a+2a^2).
+    for (auto [peel,expected] : {std::pair{Peel{0.7,std::numbers::pi,0,true},0.75}, {Peel{2,std::numbers::pi,0,false},0.5},
+                                 {Peel{0,0,1.5,true},1-8.5*std::exp(-3)}}) {
+        cloud.draw(40,0,0.4,0,false,peel);
+        double mass=0;
+        for (unsigned i=0;i<w*w;++i) mass+=cloud.weights()[i]/(1048576.0*n);
+        std::cout << "Peel keeps " << mass << ", expected " << expected << '\n';
+        if (std::abs(mass-expected)>0.005) return false;
+    }
+    return std::abs(kept[0]-1)<1e-4 && std::abs(kept[1]-0.5)<0.005 && green[1]>green[0]+80;
+}
+
 bool checkOrbital() {
     constexpr unsigned w=513, n=1000000;
     Cloud cloud(hydrogen::density(16384,true),hydrogen::pRadius,w,w,n,true);
@@ -128,6 +164,7 @@ int main() { @autoreleasepool {
     }
     if (mass!=256*4096 || covered!=49) return 1;
     if (!checkDots()) return 1;
+    if (!checkCutaway()) return 1;
     double previous = 1;
     for (unsigned steps : {256u, 512u}) {
         Cloud cloud(hydrogen::density(steps*32), hydrogen::radius, 257, 1);

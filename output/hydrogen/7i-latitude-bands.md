@@ -2,11 +2,9 @@
 
 Look for bands around the cloud, like lines of latitude on a globe. The electron is more likely to be found in some directions than in others, even at the same distance from the nucleus. The darker gaps mark directions where the chance of finding it falls sharply.
 
-As the camera turns towards the pole, several bands line up along the same line of sight. They all belong to a single electron state. The letter i denotes orbital angular momentum ℓ = 6.
+The cut shows how far each band reaches inwards. As the camera turns towards the pole, you look down on the bands as nested rings. They all belong to a single electron state. The letter i denotes orbital angular momentum ℓ = 6.
 
 ## Reading the calculation
-
-The calculation samples 100,000,000 possible positions of one electron. The distribution stays fixed as the camera moves. Colour shows how many dots overlap in the image. A logarithmic scale makes sparse regions visible alongside the dense centre.
 
 **Scale:** 300 → 270 bohr across (1 bohr ≈ 0.0529 nm).
 

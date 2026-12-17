@@ -6,8 +6,6 @@ The dots are most tightly packed near the proton. Yet the most likely distance f
 
 ## Reading the calculation
 
-The calculation samples 12,000 possible positions of one electron. The distribution stays fixed as the camera moves. Colour shows how many dots overlap in the image. A logarithmic scale makes sparse regions visible alongside the dense centre.
-
 **Scale:** 20 → 11 bohr across (1 bohr ≈ 0.0529 nm).
 
 **Model:** Analytic Schrödinger equation, fixed point proton. The binding energy, 13.605693 eV, is the energy needed to remove the electron from this state.

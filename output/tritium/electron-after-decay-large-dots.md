@@ -4,7 +4,7 @@ A neutron in the tritium nucleus has just turned into a proton. The nucleus now 
 
 Watch the cloud draw in towards the nucleus and spread out again. The camera stays still. The view spans 16 bohr (1 bohr ≈ 0.0529 nm), and the whole sequence covers just 387 attoseconds, enough time for light to travel about 116 nanometres in a vacuum.
 
-The 12,000 dots follow the changing distribution. Imagine drawing a sphere around the nucleus that contains half the dots. As the cloud contracts, that sphere shrinks. Each dot keeps its place in the ordering from nearest to furthest, so its path does not trace the flight of an electron. Colour shows projected probability on a logarithmic scale.
+The 120,000 dots follow the changing distribution. Imagine drawing a sphere around the nucleus that contains half the dots. As the cloud contracts, that sphere shrinks. Each dot keeps its place in the ordering from nearest to furthest, so its path does not trace the flight of an electron.
 
 ## Why the cloud changes shape
 

@@ -1,0 +1,19 @@
+{
+  "system": "hydrogen_orbital",
+  "n": 4,
+  "l": 3,
+  "m": 1,
+  "shot": "4f-cutaway-orbit",
+  "intervals": 16384,
+  "width": 1920,
+  "height": 1080,
+  "frames": 720,
+  "fps": 60,
+  "dots": 250000,
+  "start_width_bohr": 125,
+  "end_width_bohr": 125,
+  "tilt_degrees": 25,
+  "orbit_degrees": 360,
+  "cut_degrees": 180,
+  "dot_style": "large"
+}

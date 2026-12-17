@@ -4,6 +4,7 @@
 #include "hydrogen/radial.hpp"
 #include "hydrogen/dirac.hpp"
 #include "hydrogen/angular.hpp"
+#include "hydrogen/orbital.hpp"
 #include "hydrogen/dynamics.hpp"
 #include "fewbody/helium.hpp"
 
@@ -120,8 +121,15 @@ int main(int argc, char** argv) { @autoreleasepool {
 }}
 
 static void solveHydrogen(const Scene& scene, NSMutableDictionary* record) {
-        auto rho = scene.principal ? dirac(scene,256,scene.intervals,record) : hydrogen::density(scene.intervals,scene.twoP);
-        auto coarse = scene.principal ? dirac(scene,128,scene.intervals/2,nil) : hydrogen::density(scene.intervals/2,scene.twoP);
+        int n = scene.orbital ? number(scene.data,@"n",7) : scene.twoP ? 2 : 1;
+        double radius = scene.principal ? scene.radius : scene.twoP ? hydrogen::pRadius : hydrogen::radius;
+        if (scene.orbital) {
+            auto state=hydrogen::orbital(n,scene.l,scene.m,scene.intervals);
+            radius=state.radius;
+            record[@"polar_cdf"]=numbers(state.polar);
+        }
+        auto rho = scene.orbital ? hydrogen::orbital(n,scene.l,scene.m,scene.intervals).rho : scene.principal ? dirac(scene,256,scene.intervals,record) : hydrogen::density(scene.intervals,scene.twoP);
+        auto coarse = scene.orbital ? hydrogen::orbital(n,scene.l,scene.m,scene.intervals/2).rho : scene.principal ? dirac(scene,128,scene.intervals/2,nil) : hydrogen::density(scene.intervals/2,scene.twoP);
         double delta = 0;
         for (size_t i=0; i<rho.size(); ++i) {
             if (scene.principal && i==0) continue;
@@ -130,13 +138,15 @@ static void solveHydrogen(const Scene& scene, NSMutableDictionary* record) {
             delta = std::max(delta, std::abs(rho[i]-std::lerp(coarse[k],coarse[k+1],u-k)));
         }
         if (!scene.principal) {
-            record[@"m"]=@0;
-            record[@"energy_Ha"]=@(scene.twoP ? -0.125 : -0.5);
+            record[@"n"]=@(n);
+            record[@"l"]=@(scene.orbital ? scene.l : scene.twoP);
+            record[@"m"]=@(scene.m);
+            record[@"energy_Ha"]=@(-0.5/(n*n));
         }
         [record addEntriesFromDictionary:@{@"version":scene.version,
             @"method":scene.principal ? @"Dirac DKB quintic splines, fixed point proton" : @"analytic Schrodinger, fixed proton",
             @"state":scene.data[@"system"], @"intervals":@(scene.intervals),
-            @"radius_bohr":@(scene.principal ? scene.radius : scene.twoP ? hydrogen::pRadius : hydrogen::radius),
+            @"radius_bohr":@(radius),
             @"max_coarse_difference_bohr_minus3":@(delta), @"density_bohr_minus3":numbers(rho)}];
         std::cout << "Max density change " << delta << " bohr^-3\n";
 }

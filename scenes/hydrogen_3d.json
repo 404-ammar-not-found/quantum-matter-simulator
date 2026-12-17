@@ -9,5 +9,6 @@
   "dots": 100000000,
   "start_width_bohr": 72,
   "end_width_bohr": 62,
-  "turn_degrees": 90
+  "turn_degrees": 90,
+  "cut_degrees": 180
 }

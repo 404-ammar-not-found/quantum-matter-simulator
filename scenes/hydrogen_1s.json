@@ -8,5 +8,7 @@
   "fps": 30,
   "dots": 100000000,
   "start_width_bohr": 20,
-  "end_width_bohr": 11
+  "end_width_bohr": 11,
+  "cut_degrees": 180,
+  "tilt_degrees": 25
 }

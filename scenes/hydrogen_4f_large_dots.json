@@ -6,9 +6,10 @@
   "height": 1080,
   "frames": 240,
   "fps": 30,
-  "dots": 12000,
+  "dots": 120000,
   "start_width_bohr": 112,
   "end_width_bohr": 100,
   "turn_degrees": 90,
-  "dot_style": "large"
+  "dot_style": "large",
+  "cut_degrees": 180
 }

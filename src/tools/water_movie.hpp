@@ -24,7 +24,7 @@ struct WaterView {
             span=std::max(span,2.4*(std::hypot(a.x,a.y,a.z)+0.55));
         }
     }
-    // One hard disc per nucleus, not a wavefunction or a fitted atomic radius.
+    // One hard-edged shaded sphere per nucleus, not a wavefunction or a fitted atomic radius.
     void draw(unsigned char* base,size_t stride,int width,int height,double angle) const {
         auto sites=atoms;
         for(auto& a:sites) {
@@ -48,7 +48,14 @@ struct WaterView {
                     if(cy+y<0 || cy+y>=height) continue;
                     int dx=int(std::sqrt(radius*radius-y*y));
                     auto row=reinterpret_cast<uint32_t*>(base+(cy+y)*stride);
-                    std::fill(row+std::max(0,cx-dx),row+std::min(width,cx+dx+1),a.oxygen ? color : 0xfff6faffu);
+                    for(int x=std::max(-dx,-cx);x<=dx && cx+x<width;++x) {
+                        // Same matte light as the electron dots; hue still encodes the energy.
+                        double nz=std::sqrt(std::max(0.,double(radius*radius-x*x-y*y)));
+                        double light=std::min(1.,0.35+0.75*std::max(0.,(-0.4*x-0.6*y+0.8*nz)/(radius*std::sqrt(1.16))));
+                        uint32_t c=a.oxygen ? color : 0xfff6faffu, out=0xff000000u;
+                        for(int shift:{0,8,16}) out|=uint32_t(std::lround((c>>shift&255)*light))<<shift;
+                        row[cx+x]=out;
+                    }
                 }
             }
         }

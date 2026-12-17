@@ -1,5 +1,5 @@
 #!/bin/bash
-# Rebuild the published calculations and all 20 films on Apple Silicon.
+# Rebuild the published calculations and all 21 films on Apple Silicon.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -24,7 +24,7 @@ need() { command -v "$1" >/dev/null || { echo "Missing $1. See docs/renders.md."
 need xcrun
 xcrun --find swift >/dev/null
 movies=(scenes/*.json)
-if (( ${#movies[@]} != 20 )); then echo 'Expected 20 scene files. Check scenes/.' >&2; exit 1; fi
+if (( ${#movies[@]} != 21 )); then echo 'Expected 21 scene files. Check scenes/.' >&2; exit 1; fi
 stage=setup
 trap 'echo "Failed during $stage (line $LINENO)." >&2' ERR
 

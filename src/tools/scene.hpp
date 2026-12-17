@@ -29,6 +29,8 @@ struct Scene {
     unsigned principal=0, angularMode=0, radius=0;
     int kappa=0, twiceMj=1;
     bool custom=false, comparison=false, tritium=false, helium=false;
+    bool orbital=false; // Schrödinger |n l m>
+    int l=0, m=0;
     NSString* version;
     explicit Scene(const char* path) : data(readJSON(@(path))) {
         if ([@"water_validation" isEqual:data[@"system"]]) {
@@ -67,6 +69,19 @@ struct Scene {
             radius=principal<=2 ? 48 : 40*principal;
             angularMode=principal+3;
             version=[NSString stringWithFormat:@"dirac-n%u-k%d-m%d-v1",principal,kappa,twiceMj];
+        } else if ([@"hydrogen_orbital" isEqual:data[@"system"]]) {
+            orbital=true;
+            int n=number(data,@"n",7);
+            auto quantum=[&](NSString* key,int bound) { // zero is allowed
+                id input=data[key];
+                if (![input isKindOfClass:NSNumber.class] || [input doubleValue]!=[input intValue] ||
+                    [input intValue]<0 || [input intValue]>bound) throw std::invalid_argument("Need 0<=l<n and 0<=m<=l");
+                return [input intValue];
+            };
+            l=quantum(@"l",n-1);
+            m=quantum(@"m",l);
+            angularMode=2;
+            version=[NSString stringWithFormat:@"orbital-n%d-l%d-m%d-v1",n,l,m];
         } else if ([@"hydrogen_2s_dirac" isEqual:data[@"system"]]) {
             principal=2; kappa=-1; radius=48; version=@"2s-dirac-v1";
         } else if ([@"hydrogen_3d_dirac" isEqual:data[@"system"]]) {

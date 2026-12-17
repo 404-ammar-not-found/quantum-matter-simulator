@@ -8,7 +8,7 @@ Watch for that slight imbalance as the camera turns through 180°. It reverses o
 
 ## Reading the calculation
 
-The view narrows from 11 to 8 bohr across (1 bohr ≈ 0.0529 nm). Colour shows projected density on a logarithmic scale.
+The view narrows from 11 to 8 bohr across (1 bohr ≈ 0.0529 nm).
 
 The Hylleraas calculation accounts explicitly for the distance between the two electrons. With 525 terms it gives a ground-state energy of -2.903724376878 hartree for a fixed nucleus without relativistic corrections. Increasing the expansion from 372 to 525 terms changed the energy by 3e-10 hartree. Refining the expansion and the sampling grid changed the mean displacement by 1.6e-05 bohr.
 

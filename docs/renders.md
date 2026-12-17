@@ -2,7 +2,7 @@
 
 Run these commands from the repository root on a Mac with Metal. The reference machine is an M4 Pro with 24 GB unified memory. The encoder and decoder use AVFoundation; this is not a Linux or headless CI rendering recipe. The nine electron scenes need no external research datasets or MLX. The full run also includes the two water comparisons and the research benchmarks.
 
-## Recreate all simulations and 20 films
+## Recreate all simulations and 21 films
 
 With Apple Command Line Tools, Homebrew and Python 3 available on Apple Silicon, review the [dataset licences](../datasets/README.md) before running the full suite. The argon supplement is restricted to non-commercial use.
 
@@ -11,9 +11,9 @@ brew install cmake ninja gmp mpfr uv
 ./recreate.sh
 ```
 
-The script fetches missing datasets, verifies their checksums and installs the pinned MLX packages in `build/water-env/`. The first run needs internet access. It configures a Release build and runs the dataset, physics and Metal checks, including the argon and decay calculations. It then runs the helium, H₂ and laser benchmarks, retrains the two water models, exports validation examples and solves the nine electron scenes. Calculations without a corresponding film produce numerical results in `build/reproduction/`.
+The script fetches missing datasets, verifies their checksums and installs the pinned MLX packages in `build/water-env/`. The first run needs internet access. It configures a Release build and runs the dataset, physics and Metal checks, including the argon and decay calculations. It then runs the helium, H₂ and laser benchmarks, retrains the two water models, exports validation examples and solves the ten electron scenes. Calculations without a corresponding film produce numerical results in `build/reproduction/`.
 
-The full run replaces the generated checkpoints, caches, films and companion notes. It renders sequentially, then decodes all 20 MP4s. A successful run ends with `Verified 20 films and their notes.` This checks playback and the links in the notes. It does not imply that every research accuracy target has been reached.
+The full run replaces the generated checkpoints, caches, films and companion notes. It renders sequentially, then decodes all 21 MP4s. A successful run ends with `Verified 21 films and their notes.` This checks playback and the links in the notes. It does not imply that every research accuracy target has been reached.
 
 | Command | Scope |
 |---|---|
@@ -61,7 +61,7 @@ Each stem maps to `scenes/<stem>.json` and `scenes/<stem>_large_dots.json`. Each
 |---|---|---:|---|
 | `hydrogen_1s` | `hydrogen/1s-push-in` | 150 / 5 | Camera approaches analytic 1s |
 | `hydrogen_2p` | `hydrogen/2p-side-to-end` | 240 / 8 | Rotates analytic 2p into end view |
-| `hydrogen_2s` | `hydrogen/2s-radial-slice` | 180 / 6 | One-bohr slab through numerical Dirac 2s |
+| `hydrogen_2s` | `hydrogen/2s-radial-slice` | 180 / 6 | Camera approaches numerical Dirac 2s, cut open |
 | `hydrogen_3d` | `hydrogen/3d-polar-view` | 240 / 8 | Dirac angular distribution |
 | `hydrogen_4f` | `hydrogen/4f-equatorial-ring` | 240 / 8 | Equatorial concentration |
 | `hydrogen_7i` | `hydrogen/7i-latitude-bands` | 240 / 8 | High angular momentum bands |
@@ -69,7 +69,18 @@ Each stem maps to `scenes/<stem>.json` and `scenes/<stem>_large_dots.json`. Each
 | `tritium` | `tritium/electron-after-decay` | 240 / 8 | Electron probability after the nuclear charge jump, not the decay waiting time |
 | `helium` | `helium/conditional-electron` | 240 / 8 | Camera rotates around a conditional probability cloud |
 
-All shipped scenes are 1920×1080 at 30 fps. Dense uses 100 million samples per cloud. Large dots are hard-edged, four-pixel-radius discs: 12,000 samples per cloud, except 40,000 before clipping for 2s. Black background, no overlays. Each `.md` explains the physical scale and interpretation. Samples are not measured trajectories.
+All shipped scenes are 1920×1080 at 30 fps. Dense uses 100 million opaque single-pixel samples per cloud, thinned in the faint tail. Large dots are opaque, hard-edged shaded spheres of four-pixel radius: 120,000 samples per cloud, except 600,000 for 2s. Colour shows local density. `cut_degrees` removes a wedge from the upper half of the atom; helium instead loses the half nearest the camera, so the cut cannot be mistaken for the electron shift. Black background, no overlays. Each `.md` explains the physical scale and interpretation. Samples are not measured trajectories.
+
+## Orbit film and live preview
+
+`scenes/hydrogen_4f_orbit.json` circles the Schrödinger 4f, m = ±1 orbital with a notch cut from its upper half. Change `n`, `l`, `m`, `tilt_degrees`, `orbit_degrees` or `cut_degrees` for another view, and give it a new `shot` name.
+
+```sh
+build/solve scenes/hydrogen_4f_orbit.json
+build/render scenes/hydrogen_4f_orbit.json
+build/preview                         # live window: drag, zoom, cut, peel, change orbital
+build/preview scenes/hydrogen_3d.json # the same for a solved hydrogen or helium scene
+```
 
 ## Two water network comparisons
 

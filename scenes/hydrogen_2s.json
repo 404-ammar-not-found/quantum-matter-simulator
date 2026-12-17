@@ -9,5 +9,6 @@
   "dots": 100000000,
   "start_width_bohr": 38,
   "end_width_bohr": 14,
-  "slice_thickness_bohr": 1
+  "cut_degrees": 180,
+  "tilt_degrees": 25
 }

@@ -24,6 +24,8 @@ target_link_libraries(solve PRIVATE fewbody radial "-framework Foundation")
 add_library(cloud src/render/cloud.mm)
 target_compile_definitions(cloud PRIVATE SHADER_PATH="${CMAKE_CURRENT_SOURCE_DIR}/shaders/cloud.metal")
 target_link_libraries(cloud PUBLIC "-framework Metal" "-framework Foundation")
+add_executable(preview src/tools/preview.mm)
+target_link_libraries(preview PRIVATE cloud "-framework AppKit" "-framework QuartzCore")
 add_executable(render src/tools/render.mm)
 target_link_libraries(render PRIVATE cloud "-framework AVFoundation" "-framework CoreVideo"
     "-framework CoreMedia")

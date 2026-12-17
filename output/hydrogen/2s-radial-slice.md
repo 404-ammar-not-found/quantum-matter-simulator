@@ -1,12 +1,10 @@
-# Hydrogen 2s₁/₂ — a slice through two shells (dense dots)
+# Hydrogen 2s₁/₂ — two shells, cut open (dense dots)
 
 Look for a dark ring around the bright centre. At about two bohr from the nucleus, the chance of finding the electron in a small volume falls almost to zero. Further out it rises again. Both regions belong to the same electron.
 
-The ring is a cross-section of a nearly empty spherical layer. Looking through the whole atom would put dots from the front and back of the cloud in the gap. Only a central slab 1 bohr thick is shown.
+The ring is a cross-section of a nearly empty spherical layer. With the atom left whole, the outer shell would hide the inner one.
 
 ## Reading the calculation
-
-The calculation samples 100,000,000 possible positions of one electron before selecting the slice. The distribution stays fixed as the camera moves. Colour shows how many dots overlap in the image. A logarithmic scale makes sparse regions visible alongside the dense centre.
 
 **Scale:** 38 → 14 bohr across (1 bohr ≈ 0.0529 nm).
 

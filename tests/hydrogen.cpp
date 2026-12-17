@@ -5,6 +5,28 @@
 #include "hydrogen/dirac.hpp"
 #include "hydrogen/radial.hpp"
 #include "hydrogen/angular.hpp"
+#include "hydrogen/orbital.hpp"
+
+TEST_CASE("Schroedinger orbitals: normalization, mean radius and closed forms") {
+    for (int n=1;n<=7;++n) for (int l=0;l<n;++l) {
+        auto s=hydrogen::orbital(n,l,l);
+        double mass=0, mean=0, dr=s.radius/(s.rho.size()-1);
+        for (size_t i=0;i<s.rho.size();++i) {
+            double r=i*dr, p=4*std::numbers::pi*r*r*s.rho[i]*dr;
+            mass+=p; mean+=p*r;
+        }
+        CAPTURE(n,l,mass,mean);
+        CHECK(std::abs(mass-1)<1e-8);
+        CHECK(std::abs(mean-(3*n*n-l*(l+1))/2.0)<1e-5); // Griffiths & Schroeter, §4.2
+    }
+    auto one=hydrogen::orbital(1,0,0);
+    auto analytic=hydrogen::density(16384);
+    for (size_t i=0;i<analytic.size();++i) REQUIRE(std::abs(one.rho[i]-analytic[i])<1e-14);
+    for (double x : {0.0,0.3,1.0})
+        CHECK(std::abs(5*hydrogen::legendreSquared(2,0,x)-5*std::pow(3*x*x-1,2)/4)<1e-13);
+    REQUIRE_THROWS(hydrogen::orbital(2,2,0));
+    REQUIRE_THROWS(hydrogen::orbital(3,1,2));
+}
 
 TEST_CASE("Spinor angular probability: closed forms and addition theorem") {
     for (int i=0;i<=100;++i) {

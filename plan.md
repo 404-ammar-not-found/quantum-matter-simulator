@@ -4,7 +4,7 @@
 
 A C++ and Metal program for Mac that computes matter as accurately as a laptop reasonably can, then renders it as film-quality video.
 
-- **Output:** rendered video, not a live simulation
+- **Output:** rendered video, plus a live preview window for exploring orbitals
 - **Machine:** MacBook, M4 Pro, 24 GB
 - **Look:** particles only on black, no glow or overlays, inspired by kavan's [Simulating Atoms in C++](https://www.youtube.com/watch?v=OSAOh4L41Wg)
 
@@ -134,8 +134,8 @@ The preview is a viewfinder only. Nothing from it ends up in a video.
 
 - **Dots:** 100 million or more, each drawn from the exact probability. At 16 bytes each, 100 million take 1.6 GB.
 - **Background:** black. No smooth volume, glow, bloom, motion blur or overlays.
-- **Large-dot views:** 12,000 samples, solid four-pixel-radius discs. Keep these separate from dense views.
-- **Colour:** black → indigo → purple → red → orange → yellow → white, tied to probability density
+- **Large-dot views:** 120,000 samples (600,000 for 2s), opaque shaded spheres of four-pixel radius. Both styles show local density with a wedge cut away. Keep these separate from dense views.
+- **Colour:** black → violet → magenta → red → orange → yellow → white, tied to probability density
 - **Cutaway:** a clean slice that reveals the inner shells
 
 ### Keep the picture honest
